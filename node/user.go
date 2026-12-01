@@ -1,14 +1,17 @@
 package node
 
 import (
-	"strconv"
-
 	"github.com/InazumaV/V2bX/api/panel"
 	log "github.com/sirupsen/logrus"
 )
 
 func (c *Controller) reportUserTrafficTask() (err error) {
 	userTraffic, _ := c.server.GetUserTrafficSlice(c.tag, true)
+	if c.traffic != nil {
+		for i := range userTraffic {
+			c.traffic.Add(userTraffic[i].UUID, userTraffic[i].Upload+userTraffic[i].Download)
+		}
+	}
 	if len(userTraffic) > 0 {
 		err = c.apiClient.ReportUserTraffic(userTraffic)
 		if err != nil {
@@ -22,35 +25,38 @@ func (c *Controller) reportUserTrafficTask() (err error) {
 		}
 	}
 
-	if onlineDevice, err := c.limiter.GetOnlineDevice(); err != nil {
+	limiterInfo := c.limiter.Load()
+	if limiterInfo == nil {
+		return nil
+	}
+	if onlineDevice, err := limiterInfo.GetOnlineDevice(); err != nil {
 		log.Print(err)
 	} else if len(*onlineDevice) > 0 {
 		// Only report user has traffic > 100kb to allow ping test
-		var result []panel.OnlineUser
-		var nocountUID = make(map[int]struct{})
+		minTraffic := int64(c.Options.DeviceOnlineMinTraffic * 1000)
+		nocountUID := make(map[int]struct{})
 		for _, traffic := range userTraffic {
-			total := traffic.Upload + traffic.Download
-			if total < int64(c.Options.DeviceOnlineMinTraffic*1000) {
+			if traffic.Upload+traffic.Download < minTraffic {
 				nocountUID[traffic.UID] = struct{}{}
 			}
 		}
+
+		data := make(map[int][]string)
+		reportedCount := 0
 		for _, online := range *onlineDevice {
 			if _, ok := nocountUID[online.UID]; !ok {
-				result = append(result, online)
+				data[online.UID] = append(data[online.UID], online.IP)
+				reportedCount++
 			}
 		}
-		data := make(map[int][]string)
-		for _, onlineuser := range result {
-			// json structure: { UID1:["ip1","ip2"],UID2:["ip3","ip4"] }
-			data[onlineuser.UID] = append(data[onlineuser.UID], onlineuser.IP)
-		}
+
 		if err = c.apiClient.ReportNodeOnlineUsers(&data); err != nil {
 			log.WithFields(log.Fields{
 				"tag": c.tag,
 				"err": err,
 			}).Info("Report online users failed")
 		} else {
-			log.WithField("tag", c.tag).Infof("Total %d online users, %d Reported", len(*onlineDevice), len(result))
+			log.WithField("tag", c.tag).Infof("Total %d online users, %d Reported", len(*onlineDevice), reportedCount)
 			log.WithField("tag", c.tag).Debugf("Online users: %+v", data)
 		}
 	}
@@ -59,24 +65,41 @@ func (c *Controller) reportUserTrafficTask() (err error) {
 	return nil
 }
 
+type userCompareKey struct {
+	uuid        string
+	speedLimit  int
+	deviceLimit int
+}
+
 func compareUserList(old, new []panel.UserInfo) (deleted, added []panel.UserInfo) {
-	oldMap := make(map[string]int)
-	for i, user := range old {
-		key := user.Uuid + strconv.Itoa(user.SpeedLimit)
+	oldMap := make(map[userCompareKey]int, len(old))
+	for i := range old {
+		key := userCompareKey{
+			uuid:        old[i].Uuid,
+			speedLimit:  old[i].SpeedLimit,
+			deviceLimit: old[i].DeviceLimit,
+		}
 		oldMap[key] = i
 	}
 
-	for _, user := range new {
-		key := user.Uuid + strconv.Itoa(user.SpeedLimit)
+	for i := range new {
+		key := userCompareKey{
+			uuid:        new[i].Uuid,
+			speedLimit:  new[i].SpeedLimit,
+			deviceLimit: new[i].DeviceLimit,
+		}
 		if _, exists := oldMap[key]; !exists {
-			added = append(added, user)
+			added = append(added, new[i])
 		} else {
 			delete(oldMap, key)
 		}
 	}
 
-	for _, index := range oldMap {
-		deleted = append(deleted, old[index])
+	if len(oldMap) > 0 {
+		deleted = make([]panel.UserInfo, 0, len(oldMap))
+		for _, index := range oldMap {
+			deleted = append(deleted, old[index])
+		}
 	}
 
 	return deleted, added

@@ -39,8 +39,20 @@ func (m *LinkManager) RemoveWriter(writer *ManagedWriter) {
 }
 
 func (m *LinkManager) CloseAll() {
+	m.mu.Lock()
+	type linkEntry struct {
+		w *ManagedWriter
+		r buf.Reader
+	}
+	entries := make([]linkEntry, 0, len(m.links))
 	for w, r := range m.links {
-		common.Close(w)
-		common.Interrupt(r)
+		entries = append(entries, linkEntry{w: w, r: r})
+	}
+	clear(m.links)
+	m.mu.Unlock()
+
+	for _, entry := range entries {
+		common.Close(entry.w)
+		common.Interrupt(entry.r)
 	}
 }

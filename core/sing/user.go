@@ -161,6 +161,7 @@ func (b *Sing) GetUserTrafficSlice(tag string, reset bool) ([]panel.UserTraffic,
 				}
 				trafficSlice = append(trafficSlice, panel.UserTraffic{
 					UID:      users[uuid],
+					UUID:     uuid,
 					Upload:   up,
 					Download: down,
 				})

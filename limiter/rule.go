@@ -6,32 +6,56 @@ import (
 	"github.com/InazumaV/V2bX/api/panel"
 )
 
+type RuleSnapshot struct {
+	DomainRules   []*regexp.Regexp
+	ProtocolRules []string
+}
+
 func (l *Limiter) CheckDomainRule(destination string) (reject bool) {
-	// have rule
-	for i := range l.DomainRules {
-		if l.DomainRules[i].MatchString(destination) {
-			reject = true
-			break
+	snap := l.Rules.Load()
+	if snap == nil {
+		return false
+	}
+	for i := range snap.DomainRules {
+		if snap.DomainRules[i].MatchString(destination) {
+			return true
 		}
 	}
-	return
+	return false
 }
 
 func (l *Limiter) CheckProtocolRule(protocol string) (reject bool) {
-	for i := range l.ProtocolRules {
-		if l.ProtocolRules[i] == protocol {
-			reject = true
-			break
+	snap := l.Rules.Load()
+	if snap == nil {
+		return false
+	}
+	for i := range snap.ProtocolRules {
+		if snap.ProtocolRules[i] == protocol {
+			return true
 		}
 	}
-	return
+	return false
 }
 
 func (l *Limiter) UpdateRule(rule *panel.Rules) error {
-	l.DomainRules = make([]*regexp.Regexp, len(rule.Regexp))
-	for i := range rule.Regexp {
-		l.DomainRules[i] = regexp.MustCompile(rule.Regexp[i])
+	if rule == nil {
+		l.Rules.Store(&RuleSnapshot{})
+		return nil
 	}
-	l.ProtocolRules = rule.Protocol
+	domainRules := make([]*regexp.Regexp, len(rule.Regexp))
+	for i := range rule.Regexp {
+		re, err := regexp.Compile(rule.Regexp[i])
+		if err != nil {
+			return err
+		}
+		domainRules[i] = re
+	}
+	protocolRules := make([]string, len(rule.Protocol))
+	copy(protocolRules, rule.Protocol)
+
+	l.Rules.Store(&RuleSnapshot{
+		DomainRules:   domainRules,
+		ProtocolRules: protocolRules,
+	})
 	return nil
 }

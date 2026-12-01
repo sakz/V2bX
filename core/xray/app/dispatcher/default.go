@@ -212,13 +212,14 @@ func (d *DefaultDispatcher) getLink(ctx context.Context, network net.Network) (*
 			return nil, nil, nil, errors.New("Limited ", user.Email, " by conn or ip")
 		}
 		var lm *LinkManager
-		if lmloaded, ok := d.LinkManagers.Load(user.Email); !ok {
-			lm = &LinkManager{
+		if lmloaded, ok := d.LinkManagers.Load(user.Email); ok {
+			lm = lmloaded.(*LinkManager)
+		} else {
+			newLm := &LinkManager{
 				links: make(map[*ManagedWriter]buf.Reader),
 			}
-			d.LinkManagers.Store(user.Email, lm)
-		} else {
-			lm = lmloaded.(*LinkManager)
+			actual, _ := d.LinkManagers.LoadOrStore(user.Email, newLm)
+			lm = actual.(*LinkManager)
 		}
 		managedWriter := &ManagedWriter{
 			writer:  uplinkWriter,
@@ -232,11 +233,12 @@ func (d *DefaultDispatcher) getLink(ctx context.Context, network net.Network) (*
 			outboundLink.Writer = rate.NewRateLimitWriter(outboundLink.Writer, w)
 		}
 		var t *counter.TrafficCounter
-		if c, ok := d.Counter.Load(sessionInbound.Tag); !ok {
-			t = counter.NewTrafficCounter()
-			d.Counter.Store(sessionInbound.Tag, t)
-		} else {
+		if c, ok := d.Counter.Load(sessionInbound.Tag); ok {
 			t = c.(*counter.TrafficCounter)
+		} else {
+			newT := counter.NewTrafficCounter()
+			actual, _ := d.Counter.LoadOrStore(sessionInbound.Tag, newT)
+			t = actual.(*counter.TrafficCounter)
 		}
 
 		ts := t.GetCounter(user.Email)
@@ -405,13 +407,14 @@ func (d *DefaultDispatcher) DispatchLink(ctx context.Context, destination net.De
 			return errors.New("Limited ", user.Email, " by conn or ip")
 		}
 		var lm *LinkManager
-		if lmloaded, ok := d.LinkManagers.Load(user.Email); !ok {
-			lm = &LinkManager{
+		if lmloaded, ok := d.LinkManagers.Load(user.Email); ok {
+			lm = lmloaded.(*LinkManager)
+		} else {
+			newLm := &LinkManager{
 				links: make(map[*ManagedWriter]buf.Reader),
 			}
-			d.LinkManagers.Store(user.Email, lm)
-		} else {
-			lm = lmloaded.(*LinkManager)
+			actual, _ := d.LinkManagers.LoadOrStore(user.Email, newLm)
+			lm = actual.(*LinkManager)
 		}
 		managedWriter := &ManagedWriter{
 			writer:  outbound.Writer,
@@ -423,11 +426,12 @@ func (d *DefaultDispatcher) DispatchLink(ctx context.Context, destination net.De
 			outbound.Writer = rate.NewRateLimitWriter(outbound.Writer, w)
 		}
 		var t *counter.TrafficCounter
-		if c, ok := d.Counter.Load(sessionInbound.Tag); !ok {
-			t = counter.NewTrafficCounter()
-			d.Counter.Store(sessionInbound.Tag, t)
-		} else {
+		if c, ok := d.Counter.Load(sessionInbound.Tag); ok {
 			t = c.(*counter.TrafficCounter)
+		} else {
+			newT := counter.NewTrafficCounter()
+			actual, _ := d.Counter.LoadOrStore(sessionInbound.Tag, newT)
+			t = actual.(*counter.TrafficCounter)
 		}
 
 		ts := t.GetCounter(user.Email)

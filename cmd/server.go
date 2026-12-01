@@ -64,6 +64,7 @@ func serverHandle(_ *cobra.Command, _ []string) {
 		}
 		log.SetOutput(f)
 	}
+	applyPerformanceTuning(c.Performance)
 	limiter.Init()
 	// Optional profiling endpoint for load testing / field diagnostics.
 	if addr := os.Getenv("V2BX_PPROF_ADDR"); addr != "" {

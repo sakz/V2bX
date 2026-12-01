@@ -86,6 +86,7 @@ func (h *Hysteria2) GetUserTrafficSlice(tag string, reset bool) ([]panel.UserTra
 				}
 				trafficSlice = append(trafficSlice, panel.UserTraffic{
 					UID:      n.Auth.usersMap[uuid],
+					UUID:     uuid,
 					Upload:   up,
 					Download: down,
 				})

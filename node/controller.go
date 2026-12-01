@@ -3,6 +3,7 @@ package node
 import (
 	"errors"
 	"fmt"
+	"sync/atomic"
 
 	"github.com/InazumaV/V2bX/api/panel"
 	"github.com/InazumaV/V2bX/common/task"
@@ -16,8 +17,8 @@ type Controller struct {
 	server                    vCore.Core
 	apiClient                 *panel.Client
 	tag                       string
-	limiter                   *limiter.Limiter
-	traffic                   map[string]int64
+	limiter                   atomic.Pointer[limiter.Limiter]
+	traffic                   *trafficWindow
 	userList                  []panel.UserInfo
 	aliveMap                  map[int]int
 	info                      *panel.NodeInfo
@@ -71,7 +72,7 @@ func (c *Controller) Start() error {
 	if err = l.UpdateRule(&node.Rules); err != nil {
 		return fmt.Errorf("update rule error: %s", err)
 	}
-	c.limiter = l
+	c.limiter.Store(l)
 	if node.Security == panel.Tls {
 		err = c.requestCert()
 		if err != nil {

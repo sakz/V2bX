@@ -40,8 +40,10 @@ func TestConcurrentAccess(t *testing.T) {
 				}
 				taguuid := fmt.Sprintf("racetest|8f2c1e5a-9b3d-4e6f-a7b8-%012d", (w*7+i)%500)
 				ip := fmt.Sprintf("10.0.%d.%d", i%256, w)
+				_, _ = GetLimiter("racetest")
 				_, _ = l.CheckLimit(taguuid, ip, true, true)
 				_ = l.CheckDomainRule("example.com")
+				_ = l.CheckProtocolRule("bittorrent")
 				i++
 			}
 		}(w)
@@ -52,6 +54,7 @@ func TestConcurrentAccess(t *testing.T) {
 		added := benchUsers(50)
 		deleted := benchUsers(50)
 		l.UpdateUser("racetest", added, deleted)
+		_ = l.UpdateRule(&panelRulesFixture)
 		newAlive := make(map[int]int, 500)
 		for i := range users {
 			newAlive[users[i].Id] = 3

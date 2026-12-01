@@ -79,6 +79,7 @@ func (x *Xray) GetUserTrafficSlice(tag string, reset bool) ([]panel.UserTraffic,
 				}
 				trafficSlice = append(trafficSlice, panel.UserTraffic{
 					UID:      x.users.uidMap[email],
+					UUID:     email,
 					Upload:   up,
 					Download: down,
 				})

@@ -137,6 +137,17 @@ func (n *Hysteria2node) getConn(info *panel.NodeInfo, config *conf.Options) (net
 	if err != nil {
 		return nil, err
 	}
+	// QUIC throughput collapses with the kernel default ~200KB buffers on
+	// high-bandwidth links. The kernel silently clamps these to
+	// net.core.rmem_max/wmem_max; log so operators know to raise the sysctl.
+	const quicBufBytes = 16 << 20
+	if err := conn.SetReadBuffer(quicBufBytes); err != nil {
+		n.Logger.Warn("set UDP read buffer failed", zap.Error(err))
+	}
+	if err := conn.SetWriteBuffer(quicBufBytes); err != nil {
+		n.Logger.Warn("set UDP write buffer failed", zap.Error(err))
+	}
+	n.Logger.Debug("requested 16MB UDP socket buffers (effective size is capped by net.core.rmem_max/wmem_max)")
 	switch strings.ToLower(info.Hysteria2.ObfsType) {
 	case "", "plain":
 		return conn, nil

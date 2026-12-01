@@ -6,9 +6,7 @@ import (
 	"net"
 	"sync"
 
-	"github.com/InazumaV/V2bX/common/format"
 	"github.com/InazumaV/V2bX/common/rate"
-
 	"github.com/InazumaV/V2bX/limiter"
 
 	"github.com/InazumaV/V2bX/common/counter"
@@ -33,9 +31,8 @@ func (h *HookServer) RoutedConnection(_ context.Context, conn net.Conn, m adapte
 		log.Warn("get limiter for ", m.Inbound, " error: ", err)
 		return conn
 	}
-	taguuid := format.UserTag(m.Inbound, m.User)
 	ip := m.Source.Addr.String()
-	if b, r := l.CheckLimit(taguuid, ip, true, true); r {
+	if b, r := l.CheckLimit(m.User, ip, true, true); r {
 		conn.Close()
 		log.Error("[", m.Inbound, "] ", "Limited ", m.User, " by ip or conn")
 		return conn
@@ -65,11 +62,12 @@ func (h *HookServer) RoutedConnection(_ context.Context, conn net.Conn, m adapte
 		}
 	}
 	var t *counter.TrafficCounter
-	if c, ok := h.counter.Load(m.Inbound); !ok {
-		t = counter.NewTrafficCounter()
-		h.counter.Store(m.Inbound, t)
-	} else {
+	if c, ok := h.counter.Load(m.Inbound); ok {
 		t = c.(*counter.TrafficCounter)
+	} else {
+		newT := counter.NewTrafficCounter()
+		actual, _ := h.counter.LoadOrStore(m.Inbound, newT)
+		t = actual.(*counter.TrafficCounter)
 	}
 	conn = counter.NewConnCounter(conn, t.GetCounter(m.User))
 	return conn
@@ -82,8 +80,7 @@ func (h *HookServer) RoutedPacketConnection(_ context.Context, conn N.PacketConn
 		return conn
 	}
 	ip := m.Source.Addr.String()
-	taguuid := format.UserTag(m.Inbound, m.User)
-	if b, r := l.CheckLimit(taguuid, ip, false, false); r {
+	if b, r := l.CheckLimit(m.User, ip, false, false); r {
 		conn.Close()
 		log.Error("[", m.Inbound, "] ", "Limited ", m.User, " by ip or conn")
 		return conn
@@ -113,11 +110,12 @@ func (h *HookServer) RoutedPacketConnection(_ context.Context, conn N.PacketConn
 		}
 	}
 	var t *counter.TrafficCounter
-	if c, ok := h.counter.Load(m.Inbound); !ok {
-		t = counter.NewTrafficCounter()
-		h.counter.Store(m.Inbound, t)
-	} else {
+	if c, ok := h.counter.Load(m.Inbound); ok {
 		t = c.(*counter.TrafficCounter)
+	} else {
+		newT := counter.NewTrafficCounter()
+		actual, _ := h.counter.LoadOrStore(m.Inbound, newT)
+		t = actual.(*counter.TrafficCounter)
 	}
 	conn = counter.NewPacketConnCounter(conn, t.GetCounter(m.User))
 	return conn

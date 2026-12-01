@@ -17,3 +17,7 @@ output/*
 newV2bX.sh
 quic_singbox.sh
 e2e/harness/harness
+# node test artifacts (generated certs / ACME account keys)
+node/*.key
+node/*.pem
+node/cert/

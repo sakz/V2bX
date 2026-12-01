@@ -33,8 +33,20 @@ type IpReportConfig struct {
 }
 
 type DynamicSpeedLimitConfig struct {
-	Periodic   int   `json:"Periodic"`
-	Traffic    int64 `json:"Traffic"`
-	SpeedLimit int   `json:"SpeedLimit"`
-	ExpireTime int   `json:"ExpireTime"`
+	// Periodic is the traffic window length in seconds. Traffic counters are
+	// sampled when user traffic is reported to the panel (PushInterval), so
+	// windows are only meaningful when Periodic >= PushInterval; otherwise the
+	// threshold effectively applies per report interval.
+	Periodic int `json:"Periodic"`
+	// Traffic is the trigger threshold in bytes per window.
+	Traffic int64 `json:"Traffic"`
+	// SpeedLimit is the temporary limit in Mbps.
+	SpeedLimit int `json:"SpeedLimit"`
+	// ExpireTime is how long the temporary limit lasts, in minutes.
+	ExpireTime int `json:"ExpireTime"`
+}
+
+// Valid reports whether the dynamic speed limit settings can be used.
+func (c *DynamicSpeedLimitConfig) Valid() bool {
+	return c != nil && c.Periodic > 0 && c.Traffic > 0 && c.SpeedLimit > 0 && c.ExpireTime > 0
 }

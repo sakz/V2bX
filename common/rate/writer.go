@@ -1,17 +1,16 @@
 package rate
 
 import (
-	"github.com/juju/ratelimit"
 	"github.com/xtls/xray-core/common"
 	"github.com/xtls/xray-core/common/buf"
 )
 
 type Writer struct {
 	writer  buf.Writer
-	limiter *ratelimit.Bucket
+	limiter Waiter
 }
 
-func NewRateLimitWriter(writer buf.Writer, limiter *ratelimit.Bucket) buf.Writer {
+func NewRateLimitWriter(writer buf.Writer, limiter Waiter) buf.Writer {
 	return &Writer{
 		writer:  writer,
 		limiter: limiter,
@@ -23,6 +22,8 @@ func (w *Writer) Close() error {
 }
 
 func (w *Writer) WriteMultiBuffer(mb buf.MultiBuffer) error {
-	w.limiter.Wait(int64(mb.Len()))
+	if w.limiter != nil {
+		w.limiter.Wait(int64(mb.Len()))
+	}
 	return w.writer.WriteMultiBuffer(mb)
 }
