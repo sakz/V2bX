@@ -1,0 +1,7 @@
+goos: darwin
+goarch: arm64
+pkg: github.com/InazumaV/V2bX/limiter
+cpu: Apple M3 Max
+BenchmarkCheckLimit10kUsers-14    	12260395	        95.68 ns/op	      16 B/op	       1 allocs/op
+PASS
+ok  	github.com/InazumaV/V2bX/limiter	1.565s

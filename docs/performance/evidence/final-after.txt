@@ -1,0 +1,71 @@
+goos: darwin
+goarch: arm64
+pkg: github.com/InazumaV/V2bX/limiter
+cpu: Apple M3 Max
+BenchmarkCheckLimit10kUsers       	 4267658	        80.62 ns/op	       0 B/op	       0 allocs/op
+BenchmarkCheckLimit10kUsers       	 4592348	        79.25 ns/op	       0 B/op	       0 allocs/op
+BenchmarkCheckLimit10kUsers       	 4528555	        80.68 ns/op	       0 B/op	       0 allocs/op
+BenchmarkCheckLimit10kUsers       	 4528531	        79.76 ns/op	       0 B/op	       0 allocs/op
+BenchmarkCheckLimit10kUsers       	 4497516	        78.45 ns/op	       0 B/op	       0 allocs/op
+BenchmarkCheckLimitWithSpeedLimit 	 4500554	        79.83 ns/op	       0 B/op	       0 allocs/op
+BenchmarkCheckLimitWithSpeedLimit 	 4536390	        80.23 ns/op	       0 B/op	       0 allocs/op
+BenchmarkCheckLimitWithSpeedLimit 	 4429610	        79.90 ns/op	       0 B/op	       0 allocs/op
+BenchmarkCheckLimitWithSpeedLimit 	 4432941	        80.50 ns/op	       0 B/op	       0 allocs/op
+BenchmarkCheckLimitWithSpeedLimit 	 4464734	        78.62 ns/op	       0 B/op	       0 allocs/op
+BenchmarkUpdateUser10k            	     806	    397188 ns/op	  464176 B/op	     537 allocs/op
+BenchmarkUpdateUser10k            	     818	    420385 ns/op	  464176 B/op	     537 allocs/op
+BenchmarkUpdateUser10k            	     805	    404046 ns/op	  464176 B/op	     537 allocs/op
+BenchmarkUpdateUser10k            	     834	    429407 ns/op	  464336 B/op	     538 allocs/op
+BenchmarkUpdateUser10k            	     806	    422634 ns/op	  464176 B/op	     537 allocs/op
+BenchmarkCheckLimitScale/100      	 3825081	        96.42 ns/op	       0 B/op	       0 allocs/op
+BenchmarkCheckLimitScale/100      	 3707841	        98.47 ns/op	       0 B/op	       0 allocs/op
+BenchmarkCheckLimitScale/100      	 3730927	       103.6 ns/op	       0 B/op	       0 allocs/op
+BenchmarkCheckLimitScale/100      	 3612981	        96.31 ns/op	       0 B/op	       0 allocs/op
+BenchmarkCheckLimitScale/100      	 3754575	        96.47 ns/op	       0 B/op	       0 allocs/op
+BenchmarkCheckLimitScale/1000     	 3334024	       110.1 ns/op	       0 B/op	       0 allocs/op
+BenchmarkCheckLimitScale/1000     	 3271711	       107.1 ns/op	       0 B/op	       0 allocs/op
+BenchmarkCheckLimitScale/1000     	 3320374	       108.0 ns/op	       0 B/op	       0 allocs/op
+BenchmarkCheckLimitScale/1000     	 3336561	       106.2 ns/op	       0 B/op	       0 allocs/op
+BenchmarkCheckLimitScale/1000     	 3362434	       109.6 ns/op	       0 B/op	       0 allocs/op
+BenchmarkCheckLimitScale/10000    	 2534948	       145.3 ns/op	       0 B/op	       0 allocs/op
+BenchmarkCheckLimitScale/10000    	 2583828	       139.1 ns/op	       0 B/op	       0 allocs/op
+BenchmarkCheckLimitScale/10000    	 2755638	       137.8 ns/op	       0 B/op	       0 allocs/op
+BenchmarkCheckLimitScale/10000    	 2591731	       131.4 ns/op	       0 B/op	       0 allocs/op
+BenchmarkCheckLimitScale/10000    	 2282241	       142.5 ns/op	       0 B/op	       0 allocs/op
+BenchmarkCheckLimitScale/50000    	 1279262	       271.8 ns/op	       0 B/op	       0 allocs/op
+BenchmarkCheckLimitScale/50000    	 1387944	       255.1 ns/op	       0 B/op	       0 allocs/op
+BenchmarkCheckLimitScale/50000    	 1467795	       249.1 ns/op	       0 B/op	       0 allocs/op
+BenchmarkCheckLimitScale/50000    	 1000000	       306.7 ns/op	       0 B/op	       0 allocs/op
+BenchmarkCheckLimitScale/50000    	 1425787	       269.6 ns/op	       0 B/op	       0 allocs/op
+BenchmarkCheckLimitParallel       	 5192089	        81.73 ns/op	       0 B/op	       0 allocs/op
+BenchmarkCheckLimitParallel       	 4737212	        71.29 ns/op	       0 B/op	       0 allocs/op
+BenchmarkCheckLimitParallel       	 5051266	        69.27 ns/op	       0 B/op	       0 allocs/op
+BenchmarkCheckLimitParallel       	 5299504	        77.68 ns/op	       0 B/op	       0 allocs/op
+BenchmarkCheckLimitParallel       	 5150050	        70.71 ns/op	       0 B/op	       0 allocs/op
+BenchmarkCheckLimitFirstIP        	 1000000	       336.3 ns/op	     336 B/op	       6 allocs/op
+BenchmarkCheckLimitFirstIP        	 1000000	       330.7 ns/op	     336 B/op	       6 allocs/op
+BenchmarkCheckLimitFirstIP        	 1000000	       333.5 ns/op	     336 B/op	       6 allocs/op
+BenchmarkCheckLimitFirstIP        	 1000000	       338.7 ns/op	     336 B/op	       6 allocs/op
+BenchmarkCheckLimitFirstIP        	 1000000	       333.3 ns/op	     336 B/op	       6 allocs/op
+BenchmarkUpdateUserScale/100      	   10000	     35684 ns/op	   39000 B/op	     539 allocs/op
+BenchmarkUpdateUserScale/100      	   10000	     34790 ns/op	   38520 B/op	     536 allocs/op
+BenchmarkUpdateUserScale/100      	   10000	     36874 ns/op	   40120 B/op	     546 allocs/op
+BenchmarkUpdateUserScale/100      	   10000	     45303 ns/op	   38840 B/op	     538 allocs/op
+BenchmarkUpdateUserScale/100      	   10000	     36627 ns/op	   38840 B/op	     538 allocs/op
+BenchmarkUpdateUserScale/1000     	    4808	     68417 ns/op	   81920 B/op	     509 allocs/op
+BenchmarkUpdateUserScale/1000     	    4808	     66844 ns/op	   82400 B/op	     512 allocs/op
+BenchmarkUpdateUserScale/1000     	    4836	     68548 ns/op	   82400 B/op	     512 allocs/op
+BenchmarkUpdateUserScale/1000     	    4905	     68241 ns/op	   82720 B/op	     514 allocs/op
+BenchmarkUpdateUserScale/1000     	    5539	     64831 ns/op	   82080 B/op	     510 allocs/op
+BenchmarkUpdateUserScale/10000    	     799	    425216 ns/op	  464176 B/op	     537 allocs/op
+BenchmarkUpdateUserScale/10000    	     780	    429570 ns/op	  464176 B/op	     537 allocs/op
+BenchmarkUpdateUserScale/10000    	     831	    420747 ns/op	  464176 B/op	     537 allocs/op
+BenchmarkUpdateUserScale/10000    	     853	    407969 ns/op	  464176 B/op	     537 allocs/op
+BenchmarkUpdateUserScale/10000    	     872	    411261 ns/op	  464176 B/op	     537 allocs/op
+BenchmarkUpdateUserScale/50000    	     159	   2273250 ns/op	 1774770 B/op	     633 allocs/op
+BenchmarkUpdateUserScale/50000    	     159	   2237631 ns/op	 1775471 B/op	     633 allocs/op
+BenchmarkUpdateUserScale/50000    	     168	   2217125 ns/op	 1774769 B/op	     633 allocs/op
+BenchmarkUpdateUserScale/50000    	     153	   2128437 ns/op	 1774770 B/op	     633 allocs/op
+BenchmarkUpdateUserScale/50000    	     154	   2236032 ns/op	 1775486 B/op	     633 allocs/op
+PASS
+ok  	github.com/InazumaV/V2bX/limiter	32.281s

@@ -1,0 +1,57 @@
+File: v2bx-after
+Type: inuse_space
+Time: 2026-09-07 07:14:03 CST
+Showing nodes accounting for 2589.81kB, 100% of 2589.81kB total
+      flat  flat%   sum%        cum   cum%
+ 1032.02kB 39.85% 39.85%  1032.02kB 39.85%  github.com/xtls/xray-core/common/bytespool.init.0.createAllocFunc.func1
+  532.26kB 20.55% 60.40%   532.26kB 20.55%  google.golang.org/protobuf/internal/strs.(*Builder).grow (inline)
+  513.50kB 19.83% 80.23%   513.50kB 19.83%  google.golang.org/protobuf/internal/filedesc.(*Message).unmarshalFull
+  512.03kB 19.77%   100%   512.03kB 19.77%  github.com/spf13/cobra.(*Command).RemoveCommand
+         0     0%   100%   512.03kB 19.77%  github.com/InazumaV/V2bX/cmd.Run
+         0     0%   100%   512.03kB 19.77%  github.com/spf13/cobra.(*Command).Execute (inline)
+         0     0%   100%   512.03kB 19.77%  github.com/spf13/cobra.(*Command).ExecuteC
+         0     0%   100%   512.03kB 19.77%  github.com/spf13/cobra.(*Command).initCompleteCmd
+         0     0%   100%   516.01kB 19.92%  github.com/xtls/xray-core/app/proxyman/inbound.(*tcpWorker).callback
+         0     0%   100%   516.01kB 19.92%  github.com/xtls/xray-core/common/buf.(*ReadVReader).ReadMultiBuffer
+         0     0%   100%   516.01kB 19.92%  github.com/xtls/xray-core/common/buf.(*ReadVReader).readMulti
+         0     0%   100%   516.01kB 19.92%  github.com/xtls/xray-core/common/buf.(*allocStrategy).Alloc (inline)
+         0     0%   100%   516.01kB 19.92%  github.com/xtls/xray-core/common/buf.Copy
+         0     0%   100%   516.01kB 19.92%  github.com/xtls/xray-core/common/buf.New
+         0     0%   100%   516.01kB 19.92%  github.com/xtls/xray-core/common/buf.StackNew
+         0     0%   100%   516.01kB 19.92%  github.com/xtls/xray-core/common/buf.copyInternal
+         0     0%   100%   516.01kB 19.92%  github.com/xtls/xray-core/common/task.Run.func1
+         0     0%   100%   516.01kB 19.92%  github.com/xtls/xray-core/proxy.CopyRawConnIfExist
+         0     0%   100%   516.01kB 19.92%  github.com/xtls/xray-core/proxy.readV
+         0     0%   100%   516.01kB 19.92%  github.com/xtls/xray-core/proxy/freedom.(*Handler).Process.OnSuccess.func7
+         0     0%   100%   516.01kB 19.92%  github.com/xtls/xray-core/proxy/freedom.(*Handler).Process.func4
+         0     0%   100%   516.01kB 19.92%  github.com/xtls/xray-core/proxy/vless/encoding.EncodeResponseHeader
+         0     0%   100%   516.01kB 19.92%  github.com/xtls/xray-core/proxy/vless/inbound.(*Handler).Process
+         0     0%   100%   532.26kB 20.55%  github.com/xtls/xray-core/transport/internet/headers/http.file_transport_internet_headers_http_config_proto_init
+         0     0%   100%   532.26kB 20.55%  github.com/xtls/xray-core/transport/internet/headers/http.init.0
+         0     0%   100%   513.50kB 19.83%  google.golang.org/protobuf/internal/filedesc.(*File).lazyInit (inline)
+         0     0%   100%   513.50kB 19.83%  google.golang.org/protobuf/internal/filedesc.(*File).lazyInitOnce
+         0     0%   100%   513.50kB 19.83%  google.golang.org/protobuf/internal/filedesc.(*File).lazyRawInit
+         0     0%   100%   513.50kB 19.83%  google.golang.org/protobuf/internal/filedesc.(*File).unmarshalFull
+         0     0%   100%   532.26kB 20.55%  google.golang.org/protobuf/internal/filedesc.(*File).unmarshalSeed
+         0     0%   100%   513.50kB 19.83%  google.golang.org/protobuf/internal/filedesc.(*Message).Fields
+         0     0%   100%   513.50kB 19.83%  google.golang.org/protobuf/internal/filedesc.(*Message).lazyInit (inline)
+         0     0%   100%   532.26kB 20.55%  google.golang.org/protobuf/internal/filedesc.(*Message).unmarshalSeed
+         0     0%   100%   532.26kB 20.55%  google.golang.org/protobuf/internal/filedesc.Builder.Build
+         0     0%   100%   532.26kB 20.55%  google.golang.org/protobuf/internal/filedesc.appendFullName (inline)
+         0     0%   100%   532.26kB 20.55%  google.golang.org/protobuf/internal/filedesc.newRawFile
+         0     0%   100%   532.26kB 20.55%  google.golang.org/protobuf/internal/filetype.Builder.Build
+         0     0%   100%   513.50kB 19.83%  google.golang.org/protobuf/internal/impl.(*MessageInfo).init (inline)
+         0     0%   100%   513.50kB 19.83%  google.golang.org/protobuf/internal/impl.(*MessageInfo).initOnce
+         0     0%   100%   513.50kB 19.83%  google.golang.org/protobuf/internal/impl.(*MessageInfo).makeKnownFieldsFunc
+         0     0%   100%   513.50kB 19.83%  google.golang.org/protobuf/internal/impl.(*MessageInfo).makeReflectFuncs
+         0     0%   100%   513.50kB 19.83%  google.golang.org/protobuf/internal/impl.(*messageState).ProtoMethods
+         0     0%   100%   532.26kB 20.55%  google.golang.org/protobuf/internal/strs.(*Builder).AppendFullName
+         0     0%   100%   513.50kB 19.83%  google.golang.org/protobuf/proto.Unmarshal
+         0     0%   100%   513.50kB 19.83%  google.golang.org/protobuf/proto.UnmarshalOptions.unmarshal
+         0     0%   100%   513.50kB 19.83%  google.golang.org/protobuf/proto.protoMethods (inline)
+         0     0%   100%   513.50kB 19.83%  google.golang.org/protobuf/reflect/protodesc.init.0
+         0     0%   100%   512.03kB 19.77%  main.main
+         0     0%   100%  1045.76kB 40.38%  runtime.doInit (inline)
+         0     0%   100%  1045.76kB 40.38%  runtime.doInit1
+         0     0%   100%  1557.79kB 60.15%  runtime.main
+         0     0%   100%  1032.02kB 39.85%  sync.(*Pool).Get

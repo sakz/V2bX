@@ -1,0 +1,42 @@
+{
+ "alloc_rate_mb_s": 8.38552,
+ "base": {
+  "t": "2026-09-07T07:15:29.319398+08:00",
+  "rss_kb": 44720,
+  "cpu_sec": 0.06,
+  "goroutines": 13,
+  "HeapAlloc": 3760888,
+  "HeapObjects": 27147,
+  "HeapSys": 7995392,
+  "HeapIdle": 2760704,
+  "HeapReleased": 2105344,
+  "StackSys": 393216,
+  "Sys": 13781256,
+  "NumGC": 2,
+  "PauseTotalNs": 51625
+ },
+ "bytes": 9516916984,
+ "conns": 16,
+ "cpu_per_gbps_s": 0.20836065605489892,
+ "cpu_sec": 3.05,
+ "end": {
+  "t": "2026-09-07T07:15:34.538856+08:00",
+  "rss_kb": 53408,
+  "cpu_sec": 3.11,
+  "goroutines": 14,
+  "HeapAlloc": 8385520,
+  "HeapObjects": 125716,
+  "HeapSys": 16187392,
+  "HeapIdle": 6389760,
+  "HeapReleased": 3145728,
+  "StackSys": 589824,
+  "Sys": 22628616,
+  "NumGC": 22,
+  "PauseTotalNs": 610126
+ },
+ "gbps": 14.638080229486247,
+ "label": "after-tput-1",
+ "scenario": "tput",
+ "users": 1000,
+ "wall_s": 5.201183125
+}

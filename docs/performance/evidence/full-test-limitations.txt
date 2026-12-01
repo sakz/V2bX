@@ -1,0 +1,12 @@
+Final command: GOTOOLCHAIN=go1.25.0 GOEXPERIMENT=jsonv2 go test -race ./... -timeout=15s
+Exit: 1
+panic: test timed out after 15s
+		TestConf_Watch (15s)
+github.com/InazumaV/V2bX/conf.TestConf_Watch(0xc000003880)
+FAIL	github.com/InazumaV/V2bX/conf	15.519s
+2026/09/07 07:19:13 [WARN] [test.test.com] acme: cleaning up failed: cloudflare: failed to find zone test.com.: [status code 400] 6003: Invalid request headers; 6111: Invalid format for Authorization header
+--- FAIL: TestLego_CreateCertByDns (2.02s)
+        [test.test.com] [test.test.com] acme: error presenting token: cloudflare: failed to find zone test.com.: [status code 400] 6003: Invalid request headers; 6111: Invalid format for Authorization header
+FAIL
+FAIL	github.com/InazumaV/V2bX/node	5.535s
+FAIL

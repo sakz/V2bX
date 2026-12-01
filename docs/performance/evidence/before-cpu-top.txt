@@ -1,0 +1,51 @@
+File: v2bx-before
+Type: cpu
+Time: 2026-09-07 07:13:40 CST
+Duration: 5.11s, Total samples = 3.89s (76.06%)
+Showing nodes accounting for 3.89s, 100% of 3.89s total
+      flat  flat%   sum%        cum   cum%
+     2.08s 53.47% 53.47%      2.08s 53.47%  syscall.syscallX
+     1.63s 41.90% 95.37%      1.63s 41.90%  syscall.Syscall
+     0.13s  3.34% 98.71%      0.13s  3.34%  runtime.kevent
+     0.05s  1.29%   100%      0.05s  1.29%  syscall.syscall
+         0     0%   100%      2.13s 54.76%  github.com/InazumaV/V2bX/core/xray/app/dispatcher.(*ManagedWriter).WriteMultiBuffer
+         0     0%   100%      2.13s 54.76%  github.com/xtls/xray-core/app/dispatcher.(*SizeStatWriter).WriteMultiBuffer
+         0     0%   100%      2.13s 54.76%  github.com/xtls/xray-core/common/buf.(*BufferToBytesWriter).WriteMultiBuffer
+         0     0%   100%      2.13s 54.76%  github.com/xtls/xray-core/common/buf.(*BufferedWriter).WriteMultiBuffer
+         0     0%   100%      1.63s 41.90%  github.com/xtls/xray-core/common/buf.(*ReadVReader).ReadMultiBuffer
+         0     0%   100%      1.63s 41.90%  github.com/xtls/xray-core/common/buf.(*ReadVReader).readMulti
+         0     0%   100%      1.63s 41.90%  github.com/xtls/xray-core/common/buf.(*ReadVReader).readMulti.func1
+         0     0%   100%      1.63s 41.90%  github.com/xtls/xray-core/common/buf.(*posixReader).Read
+         0     0%   100%      3.76s 96.66%  github.com/xtls/xray-core/common/buf.Copy
+         0     0%   100%      0.05s  1.29%  github.com/xtls/xray-core/common/buf.WriteAllBytes
+         0     0%   100%      3.76s 96.66%  github.com/xtls/xray-core/common/buf.copyInternal
+         0     0%   100%      3.76s 96.66%  github.com/xtls/xray-core/common/task.Run.func1
+         0     0%   100%      3.76s 96.66%  github.com/xtls/xray-core/proxy.CopyRawConnIfExist
+         0     0%   100%      3.76s 96.66%  github.com/xtls/xray-core/proxy.readV
+         0     0%   100%      3.76s 96.66%  github.com/xtls/xray-core/proxy/freedom.(*Handler).Process.OnSuccess.func7
+         0     0%   100%      3.76s 96.66%  github.com/xtls/xray-core/proxy/freedom.(*Handler).Process.func4
+         0     0%   100%      1.63s 41.90%  internal/poll.(*FD).RawRead
+         0     0%   100%      0.05s  1.29%  internal/poll.(*FD).Write
+         0     0%   100%      2.08s 53.47%  internal/poll.(*FD).Writev
+         0     0%   100%      0.05s  1.29%  internal/poll.ignoringEINTRIO (inline)
+         0     0%   100%      2.08s 53.47%  net.(*Buffers).WriteTo
+         0     0%   100%      0.05s  1.29%  net.(*conn).Write
+         0     0%   100%      2.08s 53.47%  net.(*conn).writeBuffers
+         0     0%   100%      0.05s  1.29%  net.(*netFD).Write
+         0     0%   100%      2.08s 53.47%  net.(*netFD).writeBuffers
+         0     0%   100%      1.63s 41.90%  net.(*rawConn).Read
+         0     0%   100%      0.09s  2.31%  runtime.findRunnable
+         0     0%   100%      0.02s  0.51%  runtime.gcBgMarkWorker.func2
+         0     0%   100%      0.02s  0.51%  runtime.gcDrain
+         0     0%   100%      0.02s  0.51%  runtime.gcDrainMarkWorkerIdle (inline)
+         0     0%   100%      0.02s  0.51%  runtime.gcMarkTermination.func3
+         0     0%   100%      0.09s  2.31%  runtime.mcall
+         0     0%   100%      0.13s  3.34%  runtime.netpoll
+         0     0%   100%      0.09s  2.31%  runtime.park_m
+         0     0%   100%      0.02s  0.51%  runtime.pollWork
+         0     0%   100%      0.09s  2.31%  runtime.schedule
+         0     0%   100%      0.02s  0.51%  runtime.startTheWorldWithSema
+         0     0%   100%      0.04s  1.03%  runtime.systemstack
+         0     0%   100%      0.05s  1.29%  syscall.Write (inline)
+         0     0%   100%      0.05s  1.29%  syscall.write
+         0     0%   100%      2.08s 53.47%  syscall.writev

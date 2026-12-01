@@ -1,0 +1,23 @@
+?   	github.com/InazumaV/V2bX	[no test files]
+ok  	github.com/InazumaV/V2bX/api/panel	1.913s
+ok  	github.com/InazumaV/V2bX/cmd	0.478s
+ok  	github.com/InazumaV/V2bX/common/counter	0.592s [no tests to run]
+?   	github.com/InazumaV/V2bX/common/crypt	[no test files]
+?   	github.com/InazumaV/V2bX/common/exec	[no test files]
+?   	github.com/InazumaV/V2bX/common/file	[no test files]
+ok  	github.com/InazumaV/V2bX/common/format	0.985s [no tests to run]
+?   	github.com/InazumaV/V2bX/common/json5	[no test files]
+?   	github.com/InazumaV/V2bX/common/rate	[no test files]
+?   	github.com/InazumaV/V2bX/common/systime	[no test files]
+ok  	github.com/InazumaV/V2bX/common/task	0.861s
+ok  	github.com/InazumaV/V2bX/conf	0.741s
+?   	github.com/InazumaV/V2bX/core	[no test files]
+?   	github.com/InazumaV/V2bX/core/hy2	[no test files]
+?   	github.com/InazumaV/V2bX/core/imports	[no test files]
+?   	github.com/InazumaV/V2bX/core/sing	[no test files]
+?   	github.com/InazumaV/V2bX/core/xray	[no test files]
+?   	github.com/InazumaV/V2bX/core/xray/app	[no test files]
+ok  	github.com/InazumaV/V2bX/core/xray/app/dispatcher	0.738s [no tests to run]
+?   	github.com/InazumaV/V2bX/core/xray/distro/all	[no test files]
+ok  	github.com/InazumaV/V2bX/limiter	1.000s
+ok  	github.com/InazumaV/V2bX/node	1.630s

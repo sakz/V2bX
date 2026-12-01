@@ -1,0 +1,18 @@
+File: v2bx-after
+Type: delay
+Time: 2026-09-07 07:14:03 CST
+Showing nodes accounting for 16.30s, 100% of 16.30s total
+Dropped 110 nodes (cum <= 0.08s)
+      flat  flat%   sum%        cum   cum%
+    16.30s   100%   100%     16.30s   100%  runtime.selectgo
+         0     0%   100%     16.16s 99.14%  github.com/InazumaV/V2bX/core/xray/app/dispatcher.(*CounterReader).ReadMultiBufferTimeout
+         0     0%   100%     16.16s 99.15%  github.com/InazumaV/V2bX/core/xray/app/dispatcher.(*DefaultDispatcher).DispatchLink
+         0     0%   100%     16.16s 99.14%  github.com/InazumaV/V2bX/core/xray/app/dispatcher.(*cachedReader).Cache
+         0     0%   100%     16.16s 99.14%  github.com/InazumaV/V2bX/core/xray/app/dispatcher.sniffer
+         0     0%   100%     16.16s 99.14%  github.com/InazumaV/V2bX/core/xray/app/dispatcher.sniffer.func1 (inline)
+         0     0%   100%     16.16s 99.15%  github.com/xtls/xray-core/app/proxyman/inbound.(*tcpWorker).Start.func1.gowrap1
+         0     0%   100%     16.16s 99.15%  github.com/xtls/xray-core/app/proxyman/inbound.(*tcpWorker).callback
+         0     0%   100%     16.16s 99.14%  github.com/xtls/xray-core/common/buf.(*TimeoutWrapperReader).ReadMultiBufferTimeout
+         0     0%   100%     16.16s 99.15%  github.com/xtls/xray-core/common/mux.(*Server).DispatchLink
+         0     0%   100%     16.16s 99.15%  github.com/xtls/xray-core/proxy/vless/inbound.(*Handler).Process
+         0     0%   100%      0.13s  0.81%  net.(*netFD).connect.func2

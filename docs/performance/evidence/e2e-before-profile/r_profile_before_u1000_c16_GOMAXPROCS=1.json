@@ -1,0 +1,36 @@
+{
+ "base": {
+  "t": "2026-09-07T07:13:36.989798+08:00",
+  "rss_kb": 32544,
+  "cpu_sec": 0.05,
+  "goroutines": 13,
+  "HeapAlloc": 3766456,
+  "HeapObjects": 27179,
+  "HeapSys": 7995392,
+  "HeapIdle": 2768896,
+  "HeapReleased": 2097152,
+  "StackSys": 393216,
+  "Sys": 13781256,
+  "NumGC": 2,
+  "PauseTotalNs": 48499
+ },
+ "conns": 16,
+ "end": {
+  "t": "2026-09-07T07:13:52.208448+08:00",
+  "rss_kb": 45440,
+  "cpu_sec": 11.41,
+  "goroutines": 14,
+  "HeapAlloc": 6081904,
+  "HeapObjects": 62958,
+  "HeapSys": 16154624,
+  "HeapIdle": 8675328,
+  "HeapReleased": 2908160,
+  "StackSys": 622592,
+  "Sys": 22628616,
+  "NumGC": 75,
+  "PauseTotalNs": 1812459
+ },
+ "label": "before",
+ "scenario": "profile",
+ "users": 1000
+}

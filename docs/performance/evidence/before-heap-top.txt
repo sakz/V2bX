@@ -1,0 +1,66 @@
+File: v2bx-before
+Type: inuse_space
+Time: 2026-09-07 07:13:40 CST
+Showing nodes accounting for 4142.40kB, 100% of 4142.40kB total
+      flat  flat%   sum%        cum   cum%
+ 1548.03kB 37.37% 37.37%  1548.03kB 37.37%  github.com/xtls/xray-core/common/bytespool.init.0.createAllocFunc.func1
+  532.26kB 12.85% 50.22%   532.26kB 12.85%  google.golang.org/protobuf/reflect/protoregistry.(*Files).RegisterFile.func2
+  525.43kB 12.68% 62.90%   525.43kB 12.68%  github.com/go-playground/validator/v10.map.init.7
+  512.56kB 12.37% 75.28%   512.56kB 12.37%  runtime.makeProfStackFP (inline)
+  512.08kB 12.36% 87.64%   512.08kB 12.36%  internal/sync.newIndirectNode[go.shape.interface {},go.shape.interface {}] (inline)
+  512.04kB 12.36%   100%   512.04kB 12.36%  github.com/InazumaV/V2bX/common/format.UserTag (inline)
+         0     0%   100%  1024.12kB 24.72%  github.com/InazumaV/V2bX/cmd.Run
+         0     0%   100%  1024.12kB 24.72%  github.com/InazumaV/V2bX/cmd.serverHandle
+         0     0%   100%  1024.12kB 24.72%  github.com/InazumaV/V2bX/core/xray.(*Xray).AddUsers
+         0     0%   100%   512.04kB 12.36%  github.com/InazumaV/V2bX/core/xray.buildVlessUser
+         0     0%   100%   512.04kB 12.36%  github.com/InazumaV/V2bX/core/xray.buildVlessUsers
+         0     0%   100%  1024.12kB 24.72%  github.com/InazumaV/V2bX/node.(*Controller).Start
+         0     0%   100%  1024.12kB 24.72%  github.com/InazumaV/V2bX/node.(*Node).Start
+         0     0%   100%   525.43kB 12.68%  github.com/go-playground/validator/v10.init
+         0     0%   100%  1024.12kB 24.72%  github.com/spf13/cobra.(*Command).Execute (inline)
+         0     0%   100%  1024.12kB 24.72%  github.com/spf13/cobra.(*Command).ExecuteC
+         0     0%   100%  1024.12kB 24.72%  github.com/spf13/cobra.(*Command).execute
+         0     0%   100%   516.01kB 12.46%  github.com/xtls/xray-core/app/proxyman/inbound.(*tcpWorker).callback
+         0     0%   100%   532.26kB 12.85%  github.com/xtls/xray-core/app/reverse.file_app_reverse_config_proto_init
+         0     0%   100%   532.26kB 12.85%  github.com/xtls/xray-core/app/reverse.init.0
+         0     0%   100%  1032.02kB 24.91%  github.com/xtls/xray-core/common/buf.(*ReadVReader).ReadMultiBuffer
+         0     0%   100%  1032.02kB 24.91%  github.com/xtls/xray-core/common/buf.(*ReadVReader).readMulti
+         0     0%   100%  1032.02kB 24.91%  github.com/xtls/xray-core/common/buf.(*allocStrategy).Alloc (inline)
+         0     0%   100%  1032.02kB 24.91%  github.com/xtls/xray-core/common/buf.Copy
+         0     0%   100%  1032.02kB 24.91%  github.com/xtls/xray-core/common/buf.New
+         0     0%   100%   516.01kB 12.46%  github.com/xtls/xray-core/common/buf.StackNew
+         0     0%   100%  1032.02kB 24.91%  github.com/xtls/xray-core/common/buf.copyInternal
+         0     0%   100%  1032.02kB 24.91%  github.com/xtls/xray-core/common/task.Run.func1
+         0     0%   100%  1032.02kB 24.91%  github.com/xtls/xray-core/proxy.CopyRawConnIfExist
+         0     0%   100%  1032.02kB 24.91%  github.com/xtls/xray-core/proxy.readV
+         0     0%   100%  1032.02kB 24.91%  github.com/xtls/xray-core/proxy/freedom.(*Handler).Process.OnSuccess.func7
+         0     0%   100%  1032.02kB 24.91%  github.com/xtls/xray-core/proxy/freedom.(*Handler).Process.func4
+         0     0%   100%   512.08kB 12.36%  github.com/xtls/xray-core/proxy/vless.(*MemoryValidator).Add
+         0     0%   100%   516.01kB 12.46%  github.com/xtls/xray-core/proxy/vless/encoding.EncodeResponseHeader
+         0     0%   100%   512.08kB 12.36%  github.com/xtls/xray-core/proxy/vless/inbound.(*Handler).AddUser
+         0     0%   100%   516.01kB 12.46%  github.com/xtls/xray-core/proxy/vless/inbound.(*Handler).Process
+         0     0%   100%   532.26kB 12.85%  google.golang.org/protobuf/internal/filedesc.Builder.Build
+         0     0%   100%   532.26kB 12.85%  google.golang.org/protobuf/internal/filetype.Builder.Build
+         0     0%   100%   532.26kB 12.85%  google.golang.org/protobuf/reflect/protoregistry.(*Files).RegisterFile
+         0     0%   100%   532.26kB 12.85%  google.golang.org/protobuf/reflect/protoregistry.rangeTopLevelDescriptors
+         0     0%   100%   512.08kB 12.36%  internal/sync.(*HashTrieMap[go.shape.interface {},go.shape.interface {}]).Store (inline)
+         0     0%   100%   512.08kB 12.36%  internal/sync.(*HashTrieMap[go.shape.interface {},go.shape.interface {}]).Swap
+         0     0%   100%   512.08kB 12.36%  internal/sync.(*HashTrieMap[go.shape.interface {},go.shape.interface {}]).expand
+         0     0%   100%  1024.12kB 24.72%  main.main
+         0     0%   100%   512.56kB 12.37%  runtime.(*scavengerState).wake
+         0     0%   100%   512.56kB 12.37%  runtime.allocm
+         0     0%   100%  1057.69kB 25.53%  runtime.doInit (inline)
+         0     0%   100%  1057.69kB 25.53%  runtime.doInit1
+         0     0%   100%   512.56kB 12.37%  runtime.injectglist
+         0     0%   100%   512.56kB 12.37%  runtime.injectglist.func1
+         0     0%   100%   512.56kB 12.37%  runtime.mProfStackInit (inline)
+         0     0%   100%  2081.80kB 50.26%  runtime.main
+         0     0%   100%   512.56kB 12.37%  runtime.mcommoninit
+         0     0%   100%   512.56kB 12.37%  runtime.mstart
+         0     0%   100%   512.56kB 12.37%  runtime.mstart0
+         0     0%   100%   512.56kB 12.37%  runtime.mstart1
+         0     0%   100%   512.56kB 12.37%  runtime.newm
+         0     0%   100%   512.56kB 12.37%  runtime.startm
+         0     0%   100%   512.56kB 12.37%  runtime.sysmon
+         0     0%   100%   512.08kB 12.36%  sync.(*Map).Store (inline)
+         0     0%   100%  1548.03kB 37.37%  sync.(*Pool).Get
