@@ -266,6 +266,15 @@ func (l *Limiter) GetSpeedBucket(uuid string) *SpeedBucket {
 	if loaded {
 		return actual.(*SpeedBucket)
 	}
+	// UpdateUser stores the new record before it looks for a bucket, so if the
+	// record was replaced after it was read above, the refresh missed this
+	// bucket. Re-derive once from the current record to avoid pinning the old
+	// rate.
+	if cur, ok := l.UserLimitInfo.Load(key); ok && cur != v {
+		staticLimit, dynamicLimit, expire = l.userSpeedLimits(cur.(*UserLimitInfo))
+		bucket.SetStatic(staticLimit)
+		bucket.SetDynamic(dynamicLimit, expire)
+	}
 	return bucket
 }
 
