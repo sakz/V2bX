@@ -38,8 +38,13 @@ type Sing struct {
 // by tag so that nodes sharing a uuid (same panel user on several nodes) keep
 // independent mappings and DelUsers on one node cannot affect the others.
 type UserMap struct {
-	uidMap  map[string]map[string]int
-	mapLock sync.RWMutex
+	uidMap map[string]map[string]int
+	// nextAuthID hands out the ids that hysteria2 and tuic bind to a session at
+	// authentication time. The binding outlives the user list, so a replaced
+	// uuid must get a fresh id: the old id is dropped on delete and never
+	// reused, making stale sessions fail the id lookup.
+	nextAuthID int
+	mapLock    sync.RWMutex
 }
 
 func init() {

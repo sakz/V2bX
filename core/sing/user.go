@@ -85,7 +85,8 @@ func (b *Sing) AddUsers(p *core.AddUsersParams) (added int, err error) {
 				UUID:     p.Users[i].Uuid,
 				Password: p.Users[i].Uuid,
 			}
-			id[i] = p.Users[i].Id
+			b.users.nextAuthID++
+			id[i] = b.users.nextAuthID
 		}
 		err = in.(*tuic.Inbound).AddUsers(us, id)
 	case "hysteria":
@@ -105,7 +106,8 @@ func (b *Sing) AddUsers(p *core.AddUsersParams) (added int, err error) {
 				Name:     p.Users[i].Uuid,
 				Password: p.Users[i].Uuid,
 			}
-			id[i] = p.Users[i].Id
+			b.users.nextAuthID++
+			id[i] = b.users.nextAuthID
 		}
 		err = in.(*hysteria2.Inbound).AddUsers(us, id)
 	case "anytls":
