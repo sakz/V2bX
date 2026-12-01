@@ -37,25 +37,42 @@ func (l *Limiter) CheckProtocolRule(protocol string) (reject bool) {
 	return false
 }
 
-func (l *Limiter) UpdateRule(rule *panel.Rules) error {
+// CompileRules builds an immutable rule snapshot. It returns an error instead
+// of panicking when a panel-supplied regexp is invalid, so callers can reject
+// the new rules before touching a running node.
+func CompileRules(rule *panel.Rules) (*RuleSnapshot, error) {
 	if rule == nil {
-		l.Rules.Store(&RuleSnapshot{})
-		return nil
+		return &RuleSnapshot{}, nil
 	}
 	domainRules := make([]*regexp.Regexp, len(rule.Regexp))
 	for i := range rule.Regexp {
 		re, err := regexp.Compile(rule.Regexp[i])
 		if err != nil {
-			return err
+			return nil, err
 		}
 		domainRules[i] = re
 	}
 	protocolRules := make([]string, len(rule.Protocol))
 	copy(protocolRules, rule.Protocol)
-
-	l.Rules.Store(&RuleSnapshot{
+	return &RuleSnapshot{
 		DomainRules:   domainRules,
 		ProtocolRules: protocolRules,
-	})
+	}, nil
+}
+
+// SetRules publishes a pre-compiled snapshot.
+func (l *Limiter) SetRules(snap *RuleSnapshot) {
+	if snap == nil {
+		snap = &RuleSnapshot{}
+	}
+	l.Rules.Store(snap)
+}
+
+func (l *Limiter) UpdateRule(rule *panel.Rules) error {
+	snap, err := CompileRules(rule)
+	if err != nil {
+		return err
+	}
+	l.SetRules(snap)
 	return nil
 }

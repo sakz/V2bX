@@ -214,3 +214,23 @@ func TestUpdateUserKeepsActiveDynamicLimit(t *testing.T) {
 		t.Fatalf("record expire = %d, want future", got)
 	}
 }
+
+func TestUpdateRuleKeepsSnapshotOnBadRegexp(t *testing.T) {
+	tag := t.Name()
+	l := AddLimiter(tag, &conf.LimitConfig{}, nil, nil)
+	t.Cleanup(func() { DeleteLimiter(tag) })
+
+	if err := l.UpdateRule(&panel.Rules{Regexp: []string{"^example\\.com$"}}); err != nil {
+		t.Fatal(err)
+	}
+	before := l.Rules.Load()
+	if err := l.UpdateRule(&panel.Rules{Regexp: []string{"("}}); err == nil {
+		t.Fatal("invalid regexp must be rejected")
+	}
+	if l.Rules.Load() != before {
+		t.Fatal("rule snapshot must stay unchanged when compilation fails")
+	}
+	if !l.CheckDomainRule("example.com") {
+		t.Fatal("previous rules must stay effective")
+	}
+}

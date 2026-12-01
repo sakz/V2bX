@@ -109,6 +109,17 @@ func (c *Controller) nodeInfoMonitor() (err error) {
 		return nil
 	}
 	if newN != nil {
+		// Compile rules before touching the running node so a bad panel rule
+		// keeps the current configuration serving instead of taking the node
+		// offline until the next config change.
+		rules, err := limiter.CompileRules(&newN.Rules)
+		if err != nil {
+			log.WithFields(log.Fields{
+				"tag": c.tag,
+				"err": err,
+			}).Error("Update Rule failed, keeping current node config")
+			return nil
+		}
 		c.info = newN
 		// nodeInfo changed
 		if newU != nil {
@@ -145,15 +156,8 @@ func (c *Controller) nodeInfoMonitor() (err error) {
 		if newA != nil {
 			l.SetAliveList(newA)
 		}
-		// Update rule
-		err = l.UpdateRule(&newN.Rules)
-		if err != nil {
-			log.WithFields(log.Fields{
-				"tag": c.tag,
-				"err": err,
-			}).Error("Update Rule failed")
-			return nil
-		}
+		// Update rule (already compiled before the node was taken down)
+		l.SetRules(rules)
 
 		// check cert
 		if newN.Security == panel.Tls {
