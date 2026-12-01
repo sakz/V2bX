@@ -1,6 +1,6 @@
 # Performance Report
 
-2026-09-07，基线 `6edcd91`。完成控制面/三 core wrapper 审计，并保留两项经 benchmark 验证的生产优化；生产修改仅在 `limiter/limiter.go`。调用链、任务、状态、锁及既有正确性风险见 [audit.md](audit.md)。原始基准、进程样本和 profile 在 [evidence](evidence)。未提交、未部署。
+2026-09-07，基线 `6edcd91`。本章是该轮审计的快照：控制面/三 core wrapper 审计，保留两项经 benchmark 验证的生产优化，该轮生产修改仅在 `limiter/limiter.go`，当时未提交。后续 R1/R2/C1/C2/C3/C5 的实现已随 v0.4.2 发布，当前实施状态以 [optimization-plan.md](optimization-plan.md) 为准；调用链、任务、状态、锁及既有正确性风险见 [audit.md](audit.md)。原始基准、进程样本和 profile 在 [evidence](evidence)。
 
 ## 测量条件与结论边界
 
